@@ -1,0 +1,8 @@
+PREGUNTA 4 - INTEGRACIÓN NUMÉRICA DE NEWTON-COTES
+Trapecio (12 tramos)        : 2652.2549 Mm^3
+Simpson 1/3 (6 bloques)     : 2666.1292 Mm^3
+Simpson 3/8 (4 bloques)     : 2666.2148 Mm^3
+Newton-Cotes n=4 (3 bloques): 2659.9633 Mm^3
+Volumen base sin temporal   : 278.0179 Mm^3
+Exceso de volumen           : 2388.1113 Mm^3
+Equivalencia embalse Colbún : 154.6704 %
