@@ -1,0 +1,9 @@
+PREGUNTA 1 - INTERPOLACIÓN DE NEWTON (ORDEN 4)
+P(48) estimado (progresivo): 82.9100 mm
+P(48) estimado (regresivo) : 82.9100 mm
+f[x0,...,x5] (con t=57)    : 0.00017147
+Error estimado E_est       : 0.5000 mm
+P(48) real (respaldo)      : 82.4000 mm
+Error real (P_real - P_est): -0.5100 mm
+Error absoluto             : 0.5100 mm
+Error relativo             : 0.6189 %
