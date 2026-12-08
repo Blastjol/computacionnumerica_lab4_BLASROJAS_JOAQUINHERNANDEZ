@@ -1,0 +1,6 @@
+PREGUNTA 2 - VANDERMONDE Y LAGRANGE
+P3(t) = -329.9750 t^3 + 824.8050 t^2 + 1874.6800 t + 1072.9900
+P3(2.5) Vandermonde = 5758.8619 m^3/s | Lagrange = 5758.8619 m^3/s
+Raíces P3'(t)=0: -0.7755 y 2.4419 días
+Peak P3: t* = 2.4419 días (24 de junio de 2023, 10:36 h) -> Q_max = 5764.2986 m^3/s
+Peak P2: t* = 2.3828 días (24 de junio de 2023, 09:11 h) -> Q_max = 5650.9958 m^3/s
