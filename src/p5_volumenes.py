@@ -1,5 +1,7 @@
 import csv
 from pathlib import Path
+import matplotlib.pyplot as plt
+import numpy as np
 
 
 def cargar_lluvia(ruta_csv: Path) -> dict[int, float]:
@@ -35,8 +37,10 @@ def main() -> None:
     p48_est = 82.9100
     p48_real = 82.4000
 
+    lluvia_22 = p24 - lluvia[0]
     lluvia_23_est = p48_est - p24
     lluvia_24_est = p72 - p48_est
+    lluvia_25 = p96 - p72
 
     lluvia_23_real = p48_real - p24
     lluvia_24_real = p72 - p48_real
@@ -58,6 +62,24 @@ def main() -> None:
         f.write(f"Equivalencia en piscinas    : {piscinas_olimpicas:.4f} piscinas\n")
         f.write(f"23 jun (estimado / real)    : {lluvia_23_est:.4f} mm / {lluvia_23_real:.4f} mm ({cambio_23:+.4f} mm)\n")
         f.write(f"24 jun (estimado / real)    : {lluvia_24_est:.4f} mm / {lluvia_24_real:.4f} mm ({cambio_24:+.4f} mm)\n")
+
+    dias = ["22 jun", "23 jun", "24 jun", "25 jun"]
+    vals_est = [lluvia_22, lluvia_23_est, lluvia_24_est, lluvia_25]
+    vals_real = [lluvia_22, lluvia_23_real, lluvia_24_real, lluvia_25]
+    x = np.arange(len(dias))
+    ancho = 0.36
+
+    plt.figure(figsize=(8, 4.2))
+    plt.bar(x - ancho / 2, vals_est, ancho, label="Con P(48) estimado (82.91 mm)", color="steelblue")
+    plt.bar(x + ancho / 2, vals_real, ancho, label="Con P(48) real (82.40 mm)", color="teal")
+    plt.xticks(x, dias)
+    plt.ylabel("Precipitación diaria [mm]")
+    plt.title("Lluvia diaria en Talca (22 al 25 de junio de 2023)")
+    plt.grid(axis="y", linestyle="--", alpha=0.5)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(carpeta_res / "p5_lluvia_diaria_talca.png", dpi=150)
+    plt.close()
 
 
 if __name__ == "__main__":
